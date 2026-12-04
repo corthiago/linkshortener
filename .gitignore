@@ -8,3 +8,5 @@ volume/
 
 app.key
 app.pub
+
+.DS_Store
