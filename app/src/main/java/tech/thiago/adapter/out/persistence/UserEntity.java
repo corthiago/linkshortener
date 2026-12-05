@@ -3,12 +3,16 @@ package tech.thiago.adapter.out.persistence;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbAttribute;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbPartitionKey;
+import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbSecondaryPartitionKey;
+import tech.thiago.config.Constants;
+import tech.thiago.config.TableName;
 import tech.thiago.core.domain.User;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @DynamoDbBean
+@TableName(name = "tb_users")
 public class UserEntity {
 
     private UUID userId;
@@ -42,6 +46,7 @@ public class UserEntity {
         this.userId = userId;
     }
 
+    @DynamoDbSecondaryPartitionKey(indexNames = Constants.EMAIL_INDEX)
     @DynamoDbAttribute("email")
     public String getEmail() {
         return email;
@@ -85,5 +90,16 @@ public class UserEntity {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public User toDomain() {
+        return new User(
+                this.userId,
+                this.email,
+                this.password,
+                this.nickname,
+                this.createdAt,
+                this.updatedAt
+        );
     }
 }

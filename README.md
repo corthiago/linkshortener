@@ -30,6 +30,8 @@ https://docs.localstack.cloud/aws/getting-started/installation/
 - copiar docker compose
 - criar script dde iniicializacao do projeto -> app/local/start-local.sh
 
+- https://app.localstack.cloud/
+
 ## spring security
 <dependency>
     <groupId>org.springframework.boot</groupId>

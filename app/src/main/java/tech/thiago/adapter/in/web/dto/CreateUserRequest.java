@@ -1,10 +1,12 @@
 package tech.thiago.adapter.in.web.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import org.hibernate.validator.constraints.Length;
 import tech.thiago.core.domain.User;
 
-public record CreateUserRequest(String email,
-                                String password,
-                                String nickname) {
+public record CreateUserRequest(@NotBlank @Length(max = 100)String email,
+                                @NotBlank @Length(min = 8, max = 64) String password,
+                                @NotBlank @Length(min = 5, max = 50) String nickname) {
 
     public User toDamain(){
         return new User(email, password, nickname);

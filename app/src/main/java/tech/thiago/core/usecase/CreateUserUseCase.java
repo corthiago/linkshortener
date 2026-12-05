@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
-import tech.thiago.adapter.in.web.dto.CreateUserRequest;
+import tech.thiago.core.exception.UserAlreadyExistsException;
 import tech.thiago.core.domain.User;
 import tech.thiago.core.port.in.CreateUserPortIn;
 import tech.thiago.core.port.out.UserRepositoryPortOut;
@@ -24,6 +24,12 @@ public class CreateUserUseCase implements CreateUserPortIn {
 
     @Override
     public User execute(User user) {
+
+        var optUser = userRepositoryPortOut.findByEmail(user.getEmail());
+
+        if(optUser.isPresent()) {
+            throw new UserAlreadyExistsException();
+        }
 
         user.encodePassword(bCryptPasswordEncoder);
 
