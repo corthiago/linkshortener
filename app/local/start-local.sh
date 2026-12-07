@@ -1,4 +1,4 @@
-docker compose -p linkshortener up -d
+docker compose up -d
 
 # await 15s
 echo "Waiting for 15 seconds..."

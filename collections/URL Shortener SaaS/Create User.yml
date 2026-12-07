@@ -5,13 +5,13 @@ info:
 
 http:
   method: POST
-  url: http://127.0.0.1:3000/users
+  url: http://localhost:3000/users
   body:
     type: json
     data: |-
       {
         "email": "cor.thiago@gmail.com",
-        "password": "123456",
+        "password": "88888888",
         "nickname": "thiago"
       }
   auth: inherit
