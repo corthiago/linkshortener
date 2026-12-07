@@ -2,17 +2,17 @@ package tech.thiago.adapter.in.web;
 
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tech.thiago.adapter.in.web.dto.CreateUserRequest;
 import tech.thiago.adapter.in.web.dto.CreateUserResponse;
 import tech.thiago.core.port.in.CreateUserPortIn;
+import tech.thiago.core.port.in.DeleteUserPortIn;
 
 import java.net.URI;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/users")
@@ -20,9 +20,11 @@ import java.time.LocalDateTime;
 public class UserControllerAdapterIn {
 
     private final CreateUserPortIn createUserPortIn;
+    private final DeleteUserPortIn deleteUserPortIn;
 
-    public UserControllerAdapterIn(CreateUserPortIn createUserPortIn) {
+    public UserControllerAdapterIn(CreateUserPortIn createUserPortIn, DeleteUserPortIn deleteUserPortIn) {
         this.createUserPortIn = createUserPortIn;
+        this.deleteUserPortIn = deleteUserPortIn;
     }
 
     @PostMapping
@@ -33,6 +35,17 @@ public class UserControllerAdapterIn {
         var body = CreateUserResponse.fromDomain(userCreated);
 
         return ResponseEntity.created(URI.create("/")).body(body);
+
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deleteUser(JwtAuthenticationToken token){
+
+        var userId = String.valueOf(token.getTokenAttributes().get("sub"));
+
+        deleteUserPortIn.execute(UUID.fromString(userId));
+
+        return ResponseEntity.noContent().build();
 
     }
 }

@@ -1,0 +1,23 @@
+info:
+  name: DeleteUser
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/oauth/token
+  body:
+    type: json
+    data: |-
+      {
+        "email": "cor.thiago@gmail.com",
+        "password": "88888888"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
