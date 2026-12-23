@@ -139,13 +139,19 @@ public class LinkEntity {
 
         entity.setLinkId(link.getLinkId());
         entity.setOriginalUrl(link.getOriginalUrl());
-        entity.setUtmSource(link.getUtmTags().getUtmSource());
-        entity.setUtmMedium(link.getUtmTags().getUtmSource());
-        entity.setUtmCampain(link.getUtmTags().getUtmCampain());
-        entity.setUtmContent(link.getUtmTags().getUtmContent());
+
+        if(link.getUtmTags() != null){
+            entity.setUtmSource(link.getUtmTags().getUtmSource());
+            entity.setUtmMedium(link.getUtmTags().getUtmMedium());
+            entity.setUtmCampain(link.getUtmTags().getUtmCampaign());
+            entity.setUtmContent(link.getUtmTags().getUtmContent());
+        }
+
         entity.setUserId(link.getUser().getUserId());
+
         entity.setActive(link.isActive());
         entity.setExpirationDateTime(link.getExpirationDateTime());
+
         entity.setCreatedAt(link.getCreatedAt());
         entity.setUpdatedAt(link.getUpdatedAt());
 
@@ -156,12 +162,7 @@ public class LinkEntity {
         return new Link(
                 linkId,
                 originalUrl,
-                new UtmTags(
-                        utmSource,
-                        utmMedium,
-                        utmCampain,
-                        utmContent
-                ),
+                new UtmTags(utmSource, utmMedium, utmCampain, utmContent),
                 new User(userId),
                 active,
                 expirationDateTime,

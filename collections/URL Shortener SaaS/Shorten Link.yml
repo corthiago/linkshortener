@@ -10,12 +10,13 @@ http:
     type: json
     data: |-
       {
-        "uniqueLinkSlug": "fbr_teste_2",
-        "originalUrl": "https://www.youtube.com/",
+        "uniqueLinkSlug": "fbr_teste_buildrun",
+        "originalUrl": "https://buildrun.com.br/",
         "utm": {
-          "source": "teste",
-          "medium": "youtube",
-          "campain": "fbr"
+          "source": "youtube",
+          "medium": "live",
+          "campain": "organic",
+          "content": "zerosaas"
         },
         "expirationDateTime": "2026-12-22T22:49:00"
       }

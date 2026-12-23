@@ -3,13 +3,13 @@ package tech.thiago.core.domain;
 public class UtmTags {
     private String utmSource;
     private String utmMedium;
-    private String utmCampain;
+    private String utmCampaign;
     private String utmContent;
 
-    public UtmTags(String utmSource, String utmMedium, String utmCampain, String utmContent) {
+    public UtmTags(String utmSource, String utmMedium, String utmCampaign, String utmContent) {
         this.utmSource = utmSource;
         this.utmMedium = utmMedium;
-        this.utmCampain = utmCampain;
+        this.utmCampaign = utmCampaign;
         this.utmContent = utmContent;
     }
 
@@ -21,8 +21,8 @@ public class UtmTags {
         return utmMedium;
     }
 
-    public String getUtmCampain() {
-        return utmCampain;
+    public String getUtmCampaign() {
+        return utmCampaign;
     }
 
     public String getUtmContent() {
