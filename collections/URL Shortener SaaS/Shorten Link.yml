@@ -1,0 +1,31 @@
+info:
+  name: Shorten Link
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://localhost:3000/links
+  body:
+    type: json
+    data: |-
+      {
+        "unique_link_slug": "fbr_teste",
+        "original_url": "https://www.youtube.com/",
+        "utm": {
+          "source": "teste",
+          "medium": "youtube",
+          "campain": "fbr"
+        },
+        "expiration_date_time": "2026-12-22T22:49:00"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJsaW5rLXNob3J0ZW5lciIsInN1YiI6IjQ5NzFmYjViLWNkZjctNGU5Zi1iZTk4LThlYjIzM2UwNTRiMyIsImV4cCI6MTc5Nzk5MDkyMCwiZW1haWwiOiJjb3IudGhpYWdvQGdtYWlsLmNvbSJ9.pFen-OKhEI1AL0jzal7Tbk4KIwJA1nZUibMe8k1V9SUOZS13C2YTmma4s9EKC3JX4T_2_rMtkyNgt4lykWnEgyeoy_LH0KeUH3Xhf_Ep3JeHf6KVjyb7n79mbjqoMg8_k2ZipOn5uXLjspv_5p4_sc3kwAhEQDY4TSnr3El4u5YIupegHuASN9bjs2g37MwBitrppj33Ya1vK2lycdoSAfQmkRpLE8LzRHioDdTtdgt79h7dXmJGcGRoppNA6ORhnK5KWFbgfzMyOi9WM4YI-_ESJbkT5DJ_G_tzUY4eLel4T8wgxv2d05oew2v9hycthT2_VRP8xkb2wI1E4Ar_8Q
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

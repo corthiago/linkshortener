@@ -13,6 +13,10 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
+    public User(UUID userId) {
+        this.userId = userId;
+    }
+
     public User(String email, String password, String nickname) {
         this.userId = UUID.randomUUID();
         this.email = email;
