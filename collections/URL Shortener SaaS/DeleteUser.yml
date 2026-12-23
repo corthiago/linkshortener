@@ -4,8 +4,8 @@ info:
   seq: 4
 
 http:
-  method: POST
-  url: http://localhost:3000/oauth/token
+  method: DELETE
+  url: http://localhost:3000/users
   body:
     type: json
     data: |-
@@ -13,7 +13,9 @@ http:
         "email": "cor.thiago@gmail.com",
         "password": "88888888"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{token}}"
 
 settings:
   encodeUrl: true

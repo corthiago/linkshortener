@@ -4,6 +4,8 @@ import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.*;
 import tech.thiago.config.Constants;
 import tech.thiago.config.TableName;
 import tech.thiago.core.domain.Link;
+import tech.thiago.core.domain.User;
+import tech.thiago.core.domain.UtmTags;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -148,5 +150,24 @@ public class LinkEntity {
         entity.setUpdatedAt(link.getUpdatedAt());
 
         return entity;
+    }
+
+    public Link toDomain(){
+        return new Link(
+                linkId,
+                originalUrl,
+                new UtmTags(
+                        utmSource,
+                        utmMedium,
+                        utmCampain,
+                        utmContent
+                ),
+                new User(userId),
+                active,
+                expirationDateTime,
+                createdAt,
+                updatedAt
+        );
+
     }
 }

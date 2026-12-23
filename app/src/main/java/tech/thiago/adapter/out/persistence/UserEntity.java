@@ -25,17 +25,6 @@ public class UserEntity {
     public UserEntity() {
     }
 
-    public static UserEntity fromDomain(User user){
-        var entity = new UserEntity();
-        entity.setUserId(user.getUserId());
-        entity.setNickname(user.getNickname());
-        entity.setEmail(user.getEmail());
-        entity.setPassword(user.getPassword());
-        entity.setCreatedAt(user.getCreatedAt());
-        entity.setUpdatedAt(user.getUpdatedAt());
-        return entity;
-    }
-
     @DynamoDbPartitionKey
     @DynamoDbAttribute("user_id")
     public UUID getUserId() {
@@ -90,6 +79,17 @@ public class UserEntity {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public static UserEntity fromDomain(User user){
+        var entity = new UserEntity();
+        entity.setUserId(user.getUserId());
+        entity.setNickname(user.getNickname());
+        entity.setEmail(user.getEmail());
+        entity.setPassword(user.getPassword());
+        entity.setCreatedAt(user.getCreatedAt());
+        entity.setUpdatedAt(user.getUpdatedAt());
+        return entity;
     }
 
     public User toDomain() {
