@@ -2,9 +2,12 @@ package tech.thiago.core.usecase;
 
 import org.springframework.stereotype.Component;
 import tech.thiago.adapter.out.persistence.AnalyticsDynamoDbAdapterOut;
+import tech.thiago.core.exception.LinkExpiredException;
 import tech.thiago.core.exception.LinkNotFoundException;
 import tech.thiago.core.port.in.RedirectPortIn;
 import tech.thiago.core.port.out.LinkRepositoryPortOut;
+
+import java.time.LocalDateTime;
 
 @Component
 public class RedirectUseCase implements RedirectPortIn {
@@ -23,7 +26,14 @@ public class RedirectUseCase implements RedirectPortIn {
         var link = linkRepositoryPortOut.findById(linkId)
                 .orElseThrow(LinkNotFoundException::new);
 
-        // Evaluate open new thread for this operation
+        if(!link.isActive()){
+            throw new LinkNotFoundException();
+        }
+
+        if(link.getExpirationDateTime().isBefore(LocalDateTime.now())){
+            throw new LinkExpiredException();
+        }
+
         analyticsDynamoDbAdapterOut.updateClickCount(link);
 
         return link.generateFullUrl();

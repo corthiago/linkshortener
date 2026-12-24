@@ -9,8 +9,8 @@ public class LinkNotFoundException extends DomainException{
     public ProblemDetail toProblemDetail() {
         var pb = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
 
-        pb.setTitle("Link Slug Not Found Exception.");
-        pb.setDetail("Link Slug Not Found ");
+        pb.setTitle("Link Not Found Exception.");
+        pb.setDetail("Link Not Found ");
 
         return pb;
     }
